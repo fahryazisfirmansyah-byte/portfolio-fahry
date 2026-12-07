@@ -1,0 +1,781 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FahryAzisFirmansyah | Personal Website</title>
+
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #101026;
+            --card: #1c1c3b;
+            --text: #ffffff;
+            --muted: #b8b8d0;
+            --primary: #a855f7;
+            --secondary: #06b6d4;
+            --pink: #ec4899;
+        }
+
+        body.light {
+            --bg: #f5f3ff;
+            --card: #ffffff;
+            --text: #201638;
+            --muted: #625c75;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            transition: 0.3s;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid #8882;
+        }
+
+        nav {
+            min-height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            background: linear-gradient(90deg, #a855f7, #06b6d4);
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .theme-btn, .menu-btn {
+            background: var(--card);
+            color: var(--text);
+            border: none;
+            padding: 10px 13px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            padding: 80px 0;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hello {
+            color: var(--secondary);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 65px);
+            line-height: 1.15;
+            margin: 18px 0;
+        }
+
+        .gradient-text {
+            background: linear-gradient(
+                90deg, #a855f7, #06b6d4, #ec4899
+            );
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 550px;
+            margin-bottom: 25px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            border: 2px solid transparent;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #a855f7, #ec4899);
+            color: white;
+        }
+
+        .btn-outline {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            filter: brightness(1.1);
+        }
+
+        .hero-image {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a855f7, #06b6d4, #ec4899);
+            display: grid;
+            place-items: center;
+            font-size: 100px;
+            box-shadow: 0 0 60px #a855f755;
+            animation: floating 4s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ===== GENERAL SECTION ===== */
+        section {
+            padding: 85px 0;
+            scroll-margin-top: 75px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .section-desc {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        /* ===== ABOUT ===== */
+        .about-box {
+            background: var(--card);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid #ffffff15;
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .about-box p {
+            color: var(--muted);
+        }
+
+        /* ===== SKILLS ===== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--card);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #ffffff12;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* ===== PROJECTS ===== */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: var(--card);
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid #ffffff15;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .project-banner {
+            height: 155px;
+            display: grid;
+            place-items: center;
+            font-size: 55px;
+        }
+
+        .banner-one {
+            background: linear-gradient(135deg, #a855f7, #ec4899);
+        }
+
+        .banner-two {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+        }
+
+        .banner-three {
+            background: linear-gradient(135deg, #f97316, #eab308);
+        }
+
+        .project-info {
+            padding: 22px;
+        }
+
+        .project-info p {
+            color: var(--muted);
+            font-size: 14px;
+            margin: 10px 0;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            margin: 3px;
+            background: #a855f722;
+            color: #c084fc;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-box {
+            max-width: 650px;
+            margin: auto;
+            background: var(--card);
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0;
+            border: 1px solid #8885;
+            border-radius: 10px;
+            background: var(--bg);
+            color: var(--text);
+            font: inherit;
+            outline: none;
+        }
+
+        .contact-box input:focus,
+        .contact-box textarea:focus {
+            border-color: var(--secondary);
+        }
+
+        .contact-box textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .contact-box button {
+            width: 100%;
+            border: none;
+            font-size: 15px;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: var(--card);
+            color: var(--muted);
+        }
+
+        /* ===== ANIMATION ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.7s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                padding: 25px;
+                background: var(--card);
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 60px 0;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-image {
+                width: 220px;
+                height: 220px;
+                font-size: 75px;
+            }
+
+            .skills-grid,
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="container">
+            <a href="#home" class="logo">FahryAzisFirmansyah.</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="nav-buttons">
+                <button class="theme-btn" id="themeBtn"
+                    aria-label="Ganti tema">☀️</button>
+                <button class="menu-btn" id="menuBtn"
+                    aria-label="Buka menu">☰</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+        <section class="container hero" id="home">
+
+            <div class="hero-content reveal">
+                <span class="hello">HELLO, WELCOME TO MY WEBSITE</span>
+
+                <h1>
+                    Halo, Saya<br>
+                    <span class="gradient-text">Fahry Azis Firmansyah</span>
+                </h1>
+
+                <h2>I'm a <span id="typing"></span></h2>
+
+                <p>
+                    Saya adalah seseorang yang tertarik dengan
+                    teknologi, desain, dan pengembangan website.
+                    Selamat datang di website portfolio pribadi saya!
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Lihat Project
+                    </a>
+
+                    <a href="#contact" class="btn btn-outline">
+                        Hubungi Saya
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                👨‍💻
+            </div>
+
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="container reveal">
+            <h2 class="section-title">
+                About <span class="gradient-text">Me</span>
+            </h2>
+
+            <p class="section-desc">
+                Kenali saya lebih dekat
+            </p>
+
+            <div class="about-box">
+                <h3>Siapa Saya?</h3>
+                <br>
+
+                <p>
+                    Halo! Nama saya Nama Kamu. Saya sedang belajar
+                    dunia teknologi informasi, khususnya pemrograman
+                    web. Saya senang mempelajari hal baru, membuat
+                    desain kreatif, dan mengembangkan ide menjadi
+                    sebuah website yang menarik.
+                </p>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="container reveal">
+            <h2 class="section-title">
+                My <span class="gradient-text">Skills</span>
+            </h2>
+
+            <p class="section-desc">
+                Teknologi yang sedang saya pelajari
+            </p>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML</h3>
+                    <p>Membuat struktur halaman website.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>CSS</h3>
+                    <p>Mendesain tampilan website.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Membuat website lebih interaktif.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐘</div>
+                    <h3>PHP</h3>
+                    <p>Mempelajari pemrograman backend.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🗄️</div>
+                    <h3>Database</h3>
+                    <p>Mempelajari pengelolaan data.</p>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐳</div>
+                    <h3>Docker</h3>
+                    <p>Mengenal teknologi container.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="container reveal">
+            <h2 class="section-title">
+                My <span class="gradient-text">Projects</span>
+            </h2>
+
+            <p class="section-desc">
+                Beberapa contoh hasil karya saya
+            </p>
+
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <div class="project-banner banner-one">
+                        🌈
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Personal Website</h3>
+                        <p>
+                            Website profil pribadi dengan desain
+                            modern dan responsif.
+                        </p>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-banner banner-two">
+                        💻
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Dashboard</h3>
+                        <p>
+                            Contoh tampilan dashboard untuk
+                            mengelola informasi.
+                        </p>
+                        <span class="tag">HTML</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-banner banner-three">
+                        🚀
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Landing Page</h3>
+                        <p>
+                            Halaman promosi dengan tampilan
+                            berwarna dan interaktif.
+                        </p>
+                        <span class="tag">CSS</span>
+                        <span class="tag">JavaScript</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="container reveal">
+            <h2 class="section-title">
+                Contact <span class="gradient-text">Me</span>
+            </h2>
+
+            <p class="section-desc">
+                Silakan kirim pesan kepada saya
+            </p>
+
+            <form class="contact-box" id="contactForm">
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Nama Kamu"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Kamu"
+                    required
+                >
+
+                <textarea
+                    id="message"
+                    placeholder="Tulis pesan kamu..."
+                    required
+                ></textarea>
+
+                <button class="btn btn-primary" type="submit">
+                    Kirim Pesan
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © <span id="year"></span> MyPortfolio.
+            Dibuat dengan ❤️ menggunakan HTML, CSS & JavaScript.
+        </p>
+    </footer>
+
+    <script>
+        // ===== MOBILE MENU =====
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+            navLinks.classList.toggle("active");
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                navLinks.classList.remove("active");
+            });
+        });
+
+        // ===== DARK / LIGHT MODE =====
+        const themeBtn = document.getElementById("themeBtn");
+
+        themeBtn.addEventListener("click", () => {
+            document.body.classList.toggle("light");
+
+            themeBtn.textContent =
+                document.body.classList.contains("light")
+                ? "🌙" : "☀️";
+        });
+
+        // ===== TYPING ANIMATION =====
+        const words = [
+            "Web Developer",
+            "Creative Learner",
+            "Tech Enthusiast"
+        ];
+
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function typingEffect() {
+            const typing = document.getElementById("typing");
+            const currentWord = words[wordIndex];
+
+            if (deleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            typing.textContent =
+                currentWord.substring(0, charIndex);
+
+            let speed = deleting ? 55 : 100;
+
+            if (!deleting && charIndex === currentWord.length) {
+                deleting = true;
+                speed = 1200;
+            } else if (deleting && charIndex === 0) {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                speed = 400;
+            }
+
+            setTimeout(typingEffect, speed);
+        }
+
+        typingEffect();
+
+        // ===== SCROLL REVEAL =====
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll(".reveal").forEach(element => {
+            observer.observe(element);
+        });
+
+        // ===== CONTACT FORM =====
+        document.getElementById("contactForm")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                const name = document.getElementById("name").value;
+
+                alert(
+                    "Terima kasih " + name +
+                    "! Form berhasil diisi. " +
+                    "Fitur pengiriman pesan belum dihubungkan ke server."
+                );
+
+                this.reset();
+            });
+
+        // ===== FOOTER YEAR =====
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+
+</body>
+</html>
